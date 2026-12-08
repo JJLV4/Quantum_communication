@@ -428,8 +428,8 @@ def main():
         omega_epps = etaepps*repps
 
         
-
-        p_arc_gen_2 = 1 - (1-p_arc_gen*etaepps*(eta_QR)**2)**10 - 10*(p_arc_gen*etaepps*(eta_QR)**2)*(1-p_arc_gen*etaepps*(eta_QR)**2)**9 #pが2つ同時に成功する確率
+        pED = 0.5 #distillationの成功確率を0.5に設定する
+        p_arc_gen_2 = (1 - (1-p_arc_gen*etaepps*(eta_QR)**2)**10 - 10*(p_arc_gen*etaepps*(eta_QR)**2)*(1-p_arc_gen*etaepps*(eta_QR)**2)**9)*pED #pが2つ同時に成功する確率
 
         print(f"p_2{p_arc_gen_2},p_arc_gen{p_arc_gen},etaepps{etaepps},etaQR{eta_QR}")
 
@@ -495,7 +495,7 @@ def main():
         plt.xlabel(xlabel)
         plt.ylabel("Entanglement Distribution Rate")
         plt.show()
-        np.save("takahasi_ydata_samecon_LQUOM.npy", ydata)
+        np.save("takahasi_ydata_samecon_LQUOM=distillation=0.5.npy", ydata)
         print("ydata を ydata_only.npy に保存しました！")
 
     ############################################### Code base Begins here ###############################################

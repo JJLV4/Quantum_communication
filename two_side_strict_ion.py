@@ -1541,8 +1541,8 @@ def histgram(a,b,attempts):
     ax.set_title('3D Histogram of Simulation Results')
 
     plt.savefig('3d_histogram.png') # 画像として保存
-    np.save('twoside_ion_strict=2_distillation=0.5_approx.npy', database_segment) 
-    print("Database saved as 'twoside_ion_strict=2_distillation=0.5_approx.npy'")
+    np.save('twoside_ion_strict=4_distillation=0.5_approx.npy', database_segment) 
+    print("Database saved as 'twoside_ion_strict=4_distillation=0.5_approx.npy'")
     print(database_segment[0])
     print(database_segment[1])
     del database_segment
@@ -1900,9 +1900,16 @@ def main_loop():
                             for i in range(len(distillation)):
                                 distillation[i] += 1
                                 if distillation[i] == 100:
-                                    del distillation[i]
+                                    distillation[i] = -1
                                     ion -= 2
                                     ion2 -= 2
+                                else:
+                                    pass    
+
+                            for i in range(len(distillation)):
+                                if distillation[i] == -1:
+                                    del distillation[i]
+                                    break
                                 else:
                                     pass    
 
@@ -1920,17 +1927,37 @@ def main_loop():
                             sucherald.append(0)
                             presuc = 0
 
+                            
+
                         if len(sucherald) >= 1:
                             #print("scheraldのカウント")
 
                             for i in range(len(sucherald)):
-                                sucherald[i] += 1
-                                if sucherald[i] == 100:
+                                # if len(sucherald) > i:
+                                    sucherald[i] += 1
+                                    if sucherald[i] == 100:
+                                        sucherald[i] = -1
+                                        sucprocess = 1
+                                        
+                                #     else:
+                                #         pass    
+
+                                # else:
+                                #     sucherald[-1] += 1
+                                #     if sucherald[-1] == 100:
+                                #         del sucherald[-1]
+                                #         sucprocess = 1
+                                        
+                                #     else:
+                                #         pass
+
+                            for i in range(len(sucherald)):
+                                if sucherald[i] == -1:
                                     del sucherald[i]
-                                    sucprocess = 1
-                                    
+                                    #sucprocess = 1
+                                    break
                                 else:
-                                    pass    
+                                    pass            
 
 
 
@@ -2130,7 +2157,7 @@ def main_loop():
 
                             if check_success(Disproba):#F_listを定義してからでないと行けない
                                 #print(f"成功")
-                                print(f"step: {step}")
+                                #print(f"step: {step}")
                                 suc = bell_num
 
                                 Fidelity_for_histgram_Hop.append(Distilation_caluculation_single_photon(mode="normal"))#Hop by Hopに限る                                  

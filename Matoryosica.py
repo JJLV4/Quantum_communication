@@ -255,7 +255,7 @@ def plotter_lneth(y_Fidelity,y_time,y_tau,x_data):
 
   data = np.column_stack((x_data, y_time))
 
-  np.save("simulation_data_takahasiver_CNOT10.npy", data)
+  np.save("simulation_database_takahasiver_CNOT10_disprob=50%_approx_Matoryosica.npy", data)
 
   plt.figure(figsize=(10, 5))
   plt.plot(x_data,y_tau,color='blue',marker='o',linestyle = 'None',label='theta function')
@@ -349,7 +349,7 @@ def main_loop():
     #relative_path = "Desktop\研究データ\simulation_database.npy"　#忠実な値100usのモンテカルロ
     #relative_path = "Desktop\研究データ\simulation_database_prob100%.npy" #95%確認用
     #relative_path = "Desktop\研究データ\simulation_database_takahasi_compare_ver.npy"#高橋先生最大値で妥当性を確認用
-    relative_path = r"C:\Users\joe10\code\simulation_database_takahasiver_CNOT10.npy"
+    relative_path = r"C:\Users\joe10\code\simulation_database_takahasiver_CNOT10_disprob=50%_approx.npy"
     full_path = os.path.join(home, relative_path)
 
     try:
